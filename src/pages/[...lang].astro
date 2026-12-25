@@ -1,0 +1,55 @@
+---
+/* The page in all three languages: / is English, /de/ and /es/ are made from the same parts. */
+import '../styles/fonts.css';
+import '../styles/global.css';
+import type { Lang } from '../paths';
+import { LANGS, TEXTS, projectTexts } from '../i18n';
+import { PROJECTS, PORTRAIT_NOTE } from '../data/projects';
+import { TRIP } from '../data/profile';
+import Head from '../components/Head.astro';
+import Header from '../components/Header.astro';
+import Opening from '../components/Opening.astro';
+import Chapter from '../components/Chapter.astro';
+import Cv from '../components/Cv.astro';
+import Contact from '../components/Contact.astro';
+import { sheetSource } from '../cv/documents';
+
+export const getStaticPaths = () => LANGS.map((l) => ({ params: { lang: l.code === 'en' ? undefined : l.code }, props: { lang: l.code } }));
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = TEXTS[lang], texts = projectTexts(t);
+
+/* what the types cannot see: as many pictures or stops as steps */
+for (const p of PROJECTS) {
+  const steps = texts[p.id].steps.length, made = (p.at ?? p.pictures)?.length;
+  if (steps < 2 || made !== steps) throw new Error(`Project "${p.id}" (${lang}): ${steps} steps in src/i18n, but ${made ?? 0} in src/data/projects.ts.`);
+}
+/* the few texts the animations need */
+const forScripts = {
+  lang, scenes: t.scenes, countries: t.countries,
+  source: sheetSource(lang).split('\n'),
+};
+/* the language switch: strips in the colours of the projects, see src/scripts/language.js */
+const tones = ['#0f4756', '#ff7a5c', '#d9efec', '#a9dfe6'], strips = Array.from({ length: 12 }, (_, i) => tones[(i * 3 + (i >> 2)) % 4]);
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head><Head lang={lang} /></head>
+<body>
+<div id="curtain" aria-hidden="true">{strips.map((c) => <i style={`background:${c}`}></i>)}</div>
+<div id="face" aria-hidden="true"><canvas></canvas>{PORTRAIT_NOTE && <small>{t.opening.photo}</small>}</div>
+<Header lang={lang} />
+<main>
+  <Opening lang={lang} />
+  {PROJECTS.map((p) => <Chapter id={p.id} name={p.title ?? p.name} color={p.color} scene={p.scene} {...texts[p.id]} />)}
+  <Chapter id={TRIP.id} color={TRIP.color} scene={TRIP.scene} {...t.trip} />
+  <Cv lang={lang} />
+  <Contact lang={lang} />
+</main>
+<script type="application/json" id="texts" set:html={JSON.stringify(forScripts).replaceAll('<', '\\u003c')} />
+<script>
+  import '../scripts/main.js';
+</script>
+</body>
+</html>

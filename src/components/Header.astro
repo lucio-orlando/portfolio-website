@@ -1,0 +1,24 @@
+---
+import type { Lang } from '../paths';
+import { home } from '../paths';
+import { LANGS, TEXTS } from '../i18n';
+import { PROJECTS } from '../data/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = TEXTS[lang].menu;
+/* with more than four projects the menu has one link to the list */
+const many = PROJECTS.length > 4;
+---
+<header>
+  <a class="me" href="#top" aria-label="Lucio Orlando">Lucio<span>&nbsp;Orlando</span></a>
+  <nav aria-label={t.projects}>
+    {many ? <a href="#projects">{t.projects}</a> : PROJECTS.map((p) => <a class="p" href={`#${p.id}`}>{p.name}</a>)}
+    <a class="p" href="#trip">{t.trip}</a>
+    <a href="#cv-section">{t.cv}</a>
+    <a href="#contact">{t.contact}</a>
+  </nav>
+  <div class="lang" role="group" aria-label={t.language} data-on={lang}>
+    {LANGS.map((l) => <a href={home(l.code)} lang={l.code} hreflang={l.code} aria-label={l.name} aria-current={l.code === lang ? 'page' : undefined}>{l.code.toUpperCase()}</a>)}
+  </div>
+</header>

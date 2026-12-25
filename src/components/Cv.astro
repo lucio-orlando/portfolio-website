@@ -1,0 +1,39 @@
+---
+import type { Lang } from '../paths';
+import { cvFile } from '../paths';
+import { TEXTS, entryTexts } from '../i18n';
+import { CV, type Entry } from '../data/profile';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = TEXTS[lang].cv, texts = entryTexts(TEXTS[lang]);
+const all = CV.groups.flatMap((g) => g.entries);
+const say = (v: number) => `${t.months[Math.round((v % 1) * 100) - 1]} ${Math.floor(v)}`;
+const period = (e: Entry) => t.period(say(e.from), e.to ? say(e.to) : t.now);
+const upper = (s: string) => s[0].toUpperCase() + s.slice(1);
+const lanes = Object.entries(t.lanes);
+/* this language first, then the other two */
+const others = (['de', 'es'] as const).map((l) => (l === lang ? 'en' : l));
+---
+<section id="cv-section">
+  <div class="cv-head"><div>
+    <h2>{t.title}</h2><p>{t.profile}</p>
+    <div class="btns"><a class="btn" href={cvFile(lang)} download>{t.download}</a>{others.map((l) => <a class="btn" href={cvFile(l)} hreflang={l} download>{TEXTS[l].cv.thisOne}</a>)}</div>
+  </div><div id="frame2"></div></div>
+  <div class="cv-body">
+    {/* the bars get their place in src/scripts/cv-page.js, because "now" moves on */}
+    <div class="tl"><div class="years"></div>
+      {lanes.map(([lane, name]) => <div class="lane"><b>{name}</b><div>{all.map((e, i) => e.lane === lane && <a href={`#cv-${i}`} class={lane} aria-label={`${texts[e.id].title}, ${period(e)}`}></a>)}</div></div>)}
+      <i class="now"></i></div>
+    {CV.groups.map((g) => <div class="grp-cv"><h3>{t.groups[g.id]}</h3><div>{g.entries.map((e) => (
+      <article id={`cv-${all.indexOf(e)}`}><p class="when">{upper(period(e))}</p><div>
+        <h4>{texts[e.id].title}</h4><p class="org">{e.org ?? texts[e.id].org}</p>
+        {texts[e.id].points.length > 0 && <ul>{texts[e.id].points.map((p) => <li>{p}</li>)}</ul>}
+      </div></article>
+    ))}</div></div>)}
+  </div>
+  <div class="cv-know">
+    <div class="skills"><h3>{t.skills}</h3>{CV.skills.map(([level, names]) => <div><p class="lvl">{t.levels[level]}</p><p class="big">{names.map((s) => <><span>{s}</span>{' '}</>)}</p></div>)}</div>
+    <div class="langs"><h3>{t.languages}</h3><dl>{CV.languages.map(([name, level]) => <div><dt>{name}</dt><dd>{t.levels[level]}</dd></div>)}</dl><p>{t.hobbies}</p></div>
+  </div>
+</section>

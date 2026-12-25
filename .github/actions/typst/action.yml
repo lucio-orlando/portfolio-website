@@ -1,0 +1,12 @@
+name: typst
+description: Installs typst and typst-swiss, which set the CV
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        curl -fsSL "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz" | tar -xJ -C "$RUNNER_TEMP"
+        echo "$RUNNER_TEMP/typst-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
+        # git clone instead of actions/checkout: that repository uses SHA-256 object ids
+        git clone -q --depth 1 --branch "v${SWISS_VERSION}" https://github.com/lucio-orlando/typst-swiss.git "${TYPST_PACKAGE_PATH}/local/swiss/${SWISS_VERSION}"

@@ -1,0 +1,23 @@
+---
+/* one project or the world trip: the texts on the left; src/scripts/scenes.js adds the animation */
+import type { Color } from '../data/projects';
+import { COLORS } from '../data/colors';
+
+interface Props {
+  id: string; name: string; color: Color; scene?: string; about: string;
+  steps: readonly (readonly [title: string, text: string])[]; links?: readonly (readonly [text: string, address: string])[];
+}
+const { id, name, color, scene = 'screens', about, steps, links } = Astro.props;
+const c = COLORS[color];
+---
+<section id={id} class="ch" data-scene={scene} style={`--g:${c.g};--t:${c.t};--line:${c.line};height:${steps.length * 90 + 40}vh`}>
+  <div class="stage"><div class="side">
+    <h2>{name}</h2>
+    <div class="steps">{steps.map(([title, text]) => <div><h3>{title}</h3><p>{text}</p></div>)}</div>
+    <div class="meta">
+      <div class="ticks">{steps.map(() => <i></i>)}</div>
+      <p>{about}</p>
+      {links && <div class="btns">{links.map(([text, address]) => <a class="btn" href={address}>{text}</a>)}</div>}
+    </div>
+  </div></div>
+</section>

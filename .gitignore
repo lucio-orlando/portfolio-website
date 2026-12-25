@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env
+.env.*
+
+# earlier designs, kept on this computer only
+drafts/
+test-results/
+playwright-report/
+.typst/

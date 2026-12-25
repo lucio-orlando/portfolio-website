@@ -1,0 +1,22 @@
+---
+import type { Lang } from '../paths';
+import { cvFile } from '../paths';
+import { TEXTS, projectTexts } from '../i18n';
+import { PROJECTS } from '../data/projects';
+import { COLORS } from '../data/colors';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = TEXTS[lang], texts = projectTexts(t), n = PROJECTS.length;
+---
+<section id="top"><div class="stage" id="open">
+  <h1 aria-label="Lucio Orlando">Lucio<br>Orlando</h1>
+  <div id="sub"><p>{t.opening.role}</p><a class="btn" href={cvFile(lang)} download>{t.cv.download}</a></div>
+  <div id="index" class:list={{ many: n > 5 }} style={`--n:${Math.max(n, 3)}`}>
+    <p>{t.opening.intro(n)}</p>
+    <ul>{PROJECTS.map((p) => (
+      <li style={`--c:${COLORS[p.color].g};--c0:${COLORS[p.color].t}`}><a href={`#${p.id}`}><strong>{p.name}</strong><small>{texts[p.id].line}</small></a></li>
+    ))}</ul>
+  </div>
+  <div id="frame0"></div>
+</div></section>

@@ -1,0 +1,16 @@
+---
+import type { Lang } from '../paths';
+import { cvFile } from '../paths';
+import { TEXTS } from '../i18n';
+import { LINKS } from '../data/profile';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = TEXTS[lang];
+---
+<section id="contact"><div><h2>{t.contact.title}</h2>
+  <p>{t.contact.text}</p>
+  <div class="btns go"><a class="btn" href={t.contact.button[1]}>{t.contact.button[0]}</a><a class="btn" href={cvFile(lang)} download>{t.cv.download}</a></div>
+  <p class="social"><a href={LINKS.linkedin} rel="me">LinkedIn</a><a href={LINKS.instagram} rel="me">Instagram</a><a href={LINKS.github} rel="me">GitHub</a></p></div>
+  <div id="frame1"></div>
+</section>

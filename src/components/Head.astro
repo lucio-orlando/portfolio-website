@@ -1,0 +1,50 @@
+---
+import type { Lang } from '../paths';
+import { file, home } from '../paths';
+import { LANGS, TEXTS } from '../i18n';
+import font from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = TEXTS[lang].page;
+const full = (path: string) => new URL(path, Astro.site).href;
+---
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{t.title}</title>
+<meta name="description" content={t.description}>
+<meta name="theme-color" content="#a9dfe6">
+<link rel="canonical" href={full(home(lang))}>
+{LANGS.map((l) => <link rel="alternate" hreflang={l.code} href={full(home(l.code))}>)}
+<link rel="alternate" hreflang="x-default" href={full(home('en'))}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={full(home(lang))}>
+<meta property="og:locale" content={{ en: 'en_GB', de: 'de_CH', es: 'es_419' }[lang]}>
+<meta property="og:title" content={t.title}>
+<meta property="og:description" content={t.shared}>
+<meta property="og:image" content={full(file('preview.png'))}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href={file('icon.svg')} type="image/svg+xml">
+<link rel="apple-touch-icon" href={file('icon.png')}>
+<link rel="preload" href={font} as="font" type="font/woff2" crossorigin>
+
+{lang === 'en' && (
+  /* first visit at the start address: ?lang=de, then the last choice, then the language of the browser. Not after the back button or a reload, and not when coming from another language of this page: then English was chosen. */
+  <script is:inline define:vars={{ to: { de: home('de'), es: home('es') } }}>
+    (() => {
+      if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return;
+      const asked = new URLSearchParams(location.search).get('lang');
+      let kept = null;
+      try { kept = localStorage.getItem('lang'); } catch {}
+      if (!asked && document.referrer.startsWith(location.origin + '/')) return;
+      const l = (asked || kept || navigator.language || '').slice(0, 2).toLowerCase();
+      if (Object.hasOwn(to, l)) location.replace(to[l] + location.hash);
+    })();
+  </script>
+)}
+<script is:inline>
+  /* nothing is shown until the first frame is drawn. After a language switch the curtain is there from the start. */
+  document.documentElement.classList.add('wait');
+  setTimeout(() => document.documentElement.classList.remove('wait', 'arrive'), 5000);
+  try { if (JSON.parse(sessionStorage.getItem('turn') || 'null')?.curtain) document.documentElement.classList.add('arrive'); } catch {}
+</script>

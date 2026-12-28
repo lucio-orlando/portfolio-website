@@ -70,7 +70,7 @@ export const es: Texts = {
   },
 
   trip: {
-    name: 'Vuelta al mundo',
+    name: 'Viaje por el mundo',
     about: 'De agosto de 2025 a agosto de 2026',
     steps: [
       ['17 países en 13 meses', 'Empezó en Guatemala, y la laptop vino conmigo.'],
@@ -96,7 +96,7 @@ export const es: Texts = {
     groups: { experience: 'Experiencia', education: 'Formación' },
     skills: 'Conocimientos',
     languages: 'Idiomas',
-    levels: { expert: 'Muy bueno', advanced: 'Bueno', native: 'Nativo', fluent: 'Fluido', good: 'Bueno' },
+    levels: { expert: 'Experto', advanced: 'Avanzado', native: 'Lengua materna', fluent: 'Fluido', good: 'Bueno' },
     hobbies: 'Lejos de la pantalla: buceo, fútbol, tenis y viajes.',
     months,
     now: 'hoy',
@@ -104,10 +104,10 @@ export const es: Texts = {
     /* one entry per id in src/data/profile.ts; org only where it is not a name */
     entries: {
       itprint: { title: 'Desarrollador full-stack', points: ['DivePilot, una plataforma para centros de buceo, con NestJS, PostgreSQL y React', 'Reservas en línea, registro de clientes y pagos con Stripe, desplegado con Docker y Nginx'] },
-      worldtrip: { title: 'Vuelta al mundo', org: '17 países, de Guatemala a Egipto', points: ['Español aprendido, hoy con fluidez', 'Inicio de DivePilot durante el viaje'] },
+      worldtrip: { title: 'Viaje por el mundo', org: '17 países, de Guatemala a Egipto', points: ['Español aprendido, hoy con fluidez', 'Inicio de DivePilot durante el viaje'] },
       developer: { title: 'Desarrollador web y de aplicaciones', points: ['Aplicaciones web con PHP (Laminas y Symfony), MySQL y Angular', 'Mantenimiento de servidores web Apache en Linux', 'Apoyo en la formación de aprendices'] },
       asia: { title: 'Viaje por el Sudeste Asiático', org: 'Tailandia, Filipinas, Malasia, Indonesia', points: [] },
-      army: { title: 'Soldado sanitario', org: 'Ejército suizo', points: ['Primeros auxilios en emergencias', 'Trabajo sereno bajo presión'] },
+      army: { title: 'Soldado sanitario', org: 'Ejército Suizo', points: ['Primeros auxilios en emergencias', 'Trabajo sereno bajo presión'] },
       junior: { title: 'Desarrollador web y de aplicaciones', points: ['Aplicaciones web con PHP (Laminas), MySQL, HTML y CSS', 'Soporte de primer nivel'] },
       apprenticeship: { title: 'Formación profesional en desarrollo de aplicaciones', points: ['Cuatro años aprendiendo el oficio con aplicaciones reales'] },
       bachelor: { title: 'BSc en Informática', points: ['Ingeniería de software, algoritmos y estructuras de datos'] },
@@ -118,59 +118,60 @@ export const es: Texts = {
 
   /* the CV as a PDF: more formal than the page. Dates, employers, skills and languages come from src/data/profile.ts, role and levels from above. */
   pdf: {
-    nationality: ['Nacionalidad', 'Suiza / Italia'],
-    profile: 'Desarrollador de software organizado y confiable, con más de cuatro años de experiencia en aplicaciones web responsivas y fáciles de usar. Experiencia en front-end y back-end, más recientemente con el diseño y desarrollo de DivePilot, una plataforma SaaS full-stack para centros de buceo, desde la base de datos hasta el despliegue. Además, sólidas capacidades de liderazgo y supervisión adquiridas como Divemaster.',
-    sections: { experience: 'Experiencia laboral', education: 'Formación', skills: 'Informática', languages: 'Idiomas', hobbies: 'Pasatiempos', references: 'Referencias' },
+    now: 'actualidad',
+    nationality: ['Nacionalidad', 'suiza / italiana'],
+    profile: 'Desarrollador de software organizado y fiable, con más de cuatro años de experiencia en el desarrollo de aplicaciones web adaptables y fáciles de usar. Experiencia tanto en front-end como en back-end; recientemente he diseñado e implementado DivePilot, una plataforma SaaS full-stack para centros de buceo, desde la base de datos hasta el despliegue. Además, sólidas capacidades de supervisión y liderazgo adquiridas como Divemaster.',
+    sections: { experience: 'Experiencia laboral', education: 'Formación', skills: 'Conocimientos informáticos', languages: 'Idiomas', hobbies: 'Aficiones', references: 'Referencias' },
     /* only the titles that differ from the page */
     titles: {
       developer: 'Desarrollador web y de aplicaciones',
       junior: 'Desarrollador web y de aplicaciones',
-      apprenticeship: 'Formación profesional en desarrollo de aplicaciones',
+      apprenticeship: 'Formación profesional como desarrollador de aplicaciones (Informatiker EFZ)',
       bachelor: 'Bachelor of Science en Informática',
-      berufsmatura: 'Berufsmatura técnica (bachillerato profesional suizo)',
+      berufsmatura: 'Bachillerato profesional técnico (Berufsmaturität)',
     },
     points: {
       itprint: [
-        'Desarrollo de DivePilot, una plataforma SaaS multiempresa para centros de buceo, con NestJS, PostgreSQL y React',
-        'Reservas en línea, registro de clientes y pagos con Stripe; despliegue con Docker y Nginx',
+        'Desarrollo de DivePilot, una plataforma SaaS multiinquilino para centros de buceo, con NestJS, PostgreSQL y React',
+        'Implementación de reservas en línea, registro de clientes y pagos con Stripe; despliegue con Docker y Nginx',
       ],
       worldtrip: [
         'Español aprendido hasta hablarlo con fluidez',
         'Inicio de DivePilot durante el viaje, en Japón en enero de 2026',
       ],
       developer: [
-        'Desarrollo de aplicaciones web con PHP (Laminas y Symfony), MySQL y Angular',
-        'Mantenimiento de servidores web Apache en un entorno Linux',
-        'Apoyo en la formación de aprendices',
+        'Desarrollo de aplicaciones web con PHP (Laminas y Symfony Framework), MySQL y Angular',
+        'Administración de servidores web Apache en un entorno Linux',
+        'Participación en la formación de aprendices',
       ],
       army: [
         'Trabajo bajo presión',
-        'Primeros auxilios en emergencias',
+        'Primeros auxilios en situaciones de emergencia',
       ],
       junior: [
-        'Desarrollo de aplicaciones web con PHP (Laminas), MySQL, HTML y CSS',
-        'Atención de consultas sencillas de soporte de primer nivel',
+        'Desarrollo de aplicaciones web con PHP (Laminas Framework), MySQL, HTML y CSS',
+        'Atención de solicitudes sencillas de soporte de primer nivel',
       ],
       apprenticeship: [
-        'Desarrollo de aplicaciones y aprendizaje de métodos de desarrollo de software',
-        'Mejora de la programación mediante la práctica y la depuración de código',
+        'Desarrollo de aplicaciones y conocimientos en metodologías de desarrollo de software',
+        'Mejora de las habilidades de programación mediante la práctica y la depuración de código',
       ],
       bachelor: [
-        'Fundamentos de ingeniería de software, algoritmos y estructuras de datos',
-        'Aplicación de la teoría a problemas reales de programación y optimización de algoritmos',
+        'Bases en ingeniería de software, algoritmos y estructuras de datos',
+        'Aplicación de conocimientos teóricos a problemas reales de programación y optimización de algoritmos',
       ],
       divemaster: [
-        'Guía de inmersiones, a cargo de la seguridad y la experiencia de grupos diversos',
+        'Dirección de inmersiones, con responsabilidad por la seguridad y la experiencia de grupos diversos',
         'Apoyo en la formación de nuevos buceadores',
       ],
       berufsmatura: [
-        'Orientación técnica con aplicación práctica en informática',
-        'Base amplia en matemáticas, física y programación',
+        'Especialización técnica con aplicación práctica en la informática',
+        'Base sólida en matemáticas, física y fundamentos de programación',
       ],
     },
     languages: { Deutsch: 'Alemán', Español: 'Español', English: 'Inglés', Italiano: 'Italiano' },
-    hobbies: 'Buceo, fútbol, tenis, viajes',
-    references: 'Referencias disponibles a solicitud.',
+    hobbies: 'Buceo, fútbol, tenis, viajar',
+    references: 'Referencias disponibles a petición.',
   },
   /* the shortened CV in the typst-swiss chapter: it has to fit on one page */
   sheet: {

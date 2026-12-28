@@ -118,6 +118,7 @@ export const en = {
 
   /* the CV as a PDF: more formal than the page. Dates, employers, skills and languages come from src/data/profile.ts, role and levels from above. */
   pdf: {
+    now: 'now',
     nationality: ['Nationality', 'Swiss / Italian'],
     profile: 'An organized and reliable software developer with over 4 years of experience in building responsive and user-friendly web applications. Experienced in both front-end and back-end development, most recently designing and implementing DivePilot, a full-stack SaaS platform for dive centers, from database to deployment. Additionally, possesses strong supervisory and leadership skills acquired as a Divemaster.',
     sections: { experience: 'Work experience', education: 'Education', skills: 'IT skills', languages: 'Languages', hobbies: 'Hobbies', references: 'References' },

@@ -9,7 +9,7 @@ type Level = keyof typeof en.cv.levels;
 export interface Entry { id: EntryId; from: number; to?: number; lane: keyof typeof en.cv.lanes; org?: string }
 
 export const LINKS = {
-  web: 'https://divepilot.app',
+  web: 'https://lucio-orlando.ch',
   github: 'https://github.com/lucio-orlando',
   linkedin: 'https://www.linkedin.com/in/lucio-orlando-5176291b1/',
   instagram: 'https://www.instagram.com/lucio_orlando01/',

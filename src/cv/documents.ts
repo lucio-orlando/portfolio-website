@@ -12,7 +12,7 @@ export function cvData(lang: Lang) {
   const titles: Partial<Record<EntryId, string>> = pdf.titles, points: Partial<Record<EntryId, readonly string[]>> = pdf.points;
   const countries = TRIP.stops.filter(([, , , kind]) => kind !== 'home').map(([name]) => t.countries[name]).join(', ');
   const entry = (e: Entry) => ({
-    date: dates(e, t.cv.now),
+    date: dates(e, pdf.now),
     title: titles[e.id] ?? texts[e.id].title,
     org: e.id === 'worldtrip' ? countries : e.org ?? texts[e.id].org,
     ...(points[e.id] && { bullets: points[e.id] }),
@@ -20,7 +20,7 @@ export function cvData(lang: Lang) {
   return {
     name: 'Lucio Orlando',
     role: texts.itprint.title,
-    contact: { Web: LINKS.web, GitHub: LINKS.github, LinkedIn: LINKS.linkedin, [pdf.nationality[0]]: pdf.nationality[1] },
+    contact: { LinkedIn: LINKS.linkedin, Web: LINKS.web, GitHub: LINKS.github, [pdf.nationality[0]]: pdf.nationality[1] },
     profile: pdf.profile,
     sections: [
       ...CV.groups.map((g) => ({ title: pdf.sections[g.id], entries: g.entries.map(entry) })),
@@ -39,7 +39,7 @@ export function sheetSource(lang: Lang) {
   const titles: Partial<Record<EntryId, string>> = { ...pdf.titles, apprenticeship: sheet.apprenticeship, berufsmatura: texts.berufsmatura.title };
   const points: Partial<Record<EntryId, readonly string[]>> = sheet.points;
   const entry = (e: Entry) => [
-    `      - date: ${dates(e, t.cv.now)}`,
+    `      - date: ${dates(e, pdf.now)}`,
     `        title: ${titles[e.id] ?? texts[e.id].title}`,
     `        org: ${e.org ?? texts[e.id].org}`,
     ...(points[e.id] ? ['        bullets:', ...points[e.id]!.map((p) => `          - ${p}`)] : []),

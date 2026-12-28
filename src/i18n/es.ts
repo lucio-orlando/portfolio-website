@@ -120,8 +120,8 @@ export const es: Texts = {
   pdf: {
     now: 'actualidad',
     nationality: ['Nacionalidad', 'suiza / italiana'],
-    profile: 'Desarrollador de software organizado y fiable, con más de cuatro años de experiencia en el desarrollo de aplicaciones web adaptables y fáciles de usar. Experiencia tanto en front-end como en back-end; recientemente he diseñado e implementado DivePilot, una plataforma SaaS full-stack para centros de buceo, desde la base de datos hasta el despliegue. Además, sólidas capacidades de supervisión y liderazgo adquiridas como Divemaster.',
-    sections: { experience: 'Experiencia laboral', education: 'Formación', skills: 'Conocimientos informáticos', languages: 'Idiomas', hobbies: 'Aficiones', references: 'Referencias' },
+    profile: 'Desarrollador de software organizado y confiable, con más de cuatro años de experiencia en el desarrollo de aplicaciones web adaptables y fáciles de usar. Experiencia tanto en front-end como en back-end; recientemente he diseñado e implementado DivePilot, una plataforma SaaS full-stack para centros de buceo, desde la base de datos hasta el despliegue. Además, sólidas capacidades de supervisión y liderazgo adquiridas como Divemaster.',
+    sections: { experience: 'Experiencia laboral', education: 'Formación', skills: 'Conocimientos informáticos', languages: 'Idiomas', hobbies: 'Pasatiempos', references: 'Referencias' },
     /* only the titles that differ from the page */
     titles: {
       developer: 'Desarrollador web y de aplicaciones',

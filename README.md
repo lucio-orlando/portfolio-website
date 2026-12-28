@@ -26,7 +26,7 @@ pnpm test     # builds, then tests all languages on desktop and phone size
 
 The page and the three PDFs share `src/data/profile.ts` (dates, employers, skills, languages). The wording is in `src/i18n`: `cv` for the page, `pdf` for the PDFs, `sheet` for the typst-swiss chapter. `pnpm dev` and `pnpm build` make the documents themselves, so there is nothing to export by hand.
 
-This needs [typst](https://typst.app) (`brew install typst`) and typst-swiss 0.10.0 as the local package `@local/swiss`.
+This needs [typst](https://typst.app) (`brew install typst`) and typst-swiss 0.10.1 as the local package `@local/swiss`.
 
 ## Tests and deployment
 

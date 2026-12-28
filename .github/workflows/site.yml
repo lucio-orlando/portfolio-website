@@ -17,7 +17,7 @@ concurrency:
 
 env:
   TYPST_VERSION: "0.15.1"
-  SWISS_VERSION: "0.10.0"
+  SWISS_VERSION: "0.10.1"
   TYPST_PACKAGE_PATH: ${{ github.workspace }}/.typst
 
 jobs:

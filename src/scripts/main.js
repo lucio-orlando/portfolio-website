@@ -7,6 +7,7 @@ import {SCENES,loading} from './scenes.js';
 import './trip.js';
 import {cvPage} from './cv-page.js';
 import {arrived,toPlace,open} from './language.js';
+import {jumps} from './jump.js';
 
 /* The page itself: gives each chapter its animation, moves the portrait and runs everything while scrolling. */
 
@@ -19,7 +20,7 @@ const face=$('#face'),cv=$('#face canvas'),ctx=cv.getContext('2d');
 const shots=PORTRAITS.map(p=>{const i=new Image();i.src=file(p.src);i.onload=()=>painted='';return i}),toned={},there=i=>shots[i].naturalWidth?i:0;
 const toneOf=(i,c)=>{const k=i+c;if(!toned[k]){const im=shots[i],o=document.createElement('canvas'),x=o.getContext('2d'),[d,l]=COLORS[c].duo;o.width=1400;o.height=Math.round(1400*im.naturalHeight/im.naturalWidth);const full=(m,f)=>{x.globalCompositeOperation=m;x.fillStyle=f;x.fillRect(0,0,o.width,o.height)};x.drawImage(im,0,0,o.width,o.height);full('saturation','#808080');full('multiply',l);full('screen',d);toned[k]=o}return toned[k]};
 /* the photo always covers its frame with the face in the middle, and comes closer when the frame is small */
-const crop=(k,w,h)=>{const p=PORTRAITS[k],im=shots[k],r=im.naturalWidth/im.naturalHeight||1.78,ih=Math.max(h,w/r)*1.03*Math.max(1,.64/p.size)*(1+.45*(1-ramp(w,44,300))),iw=ih*r;return[clamp(w*lerp(.5,.655,ramp(w/h,.95,1.5))-p.x*iw,w-iw,0),clamp(h*.43-p.y*ih,h-ih,0),iw,ih]};
+const crop=(k,w,h)=>{const p=PORTRAITS[k],im=shots[k],r=im.naturalWidth/im.naturalHeight||1.78,ih=Math.max(h*Math.max(1,.64/p.size),w/r)*1.03*(1+.45*(1-ramp(w,44,300))),iw=ih*r;return[clamp(w*lerp(.5,.655,ramp(w/h,.95,1.5))-p.x*iw,w-iw,0),clamp(h*.43-p.y*ih,h-ih,0),iw,ih]};
 let now=0,layers=[],shown='0',painted='',dpr=1;
 /* a layer slides in strip by strip; pick(strip) says which portrait and which colour filter */
 const layer=(pick,start,dur,spread)=>layers.push({pick,start,dur,spread});
@@ -74,17 +75,16 @@ function draw(dt){
   const er=$('#contact').getBoundingClientRect(),e=ease(clamp((H*.9-er.top)/(H*.75)));if(e>0){f=mix(avR,rel($('#frame1')),e);rad=1-e}
   css(face,{transform:`translate(${f[0]}px,${f[1]}px)`,width:f[2]+'px',height:f[3]+'px',borderRadius:rad*f[2]/2+'px'});face.classList.toggle('small',f[2]<190);face.classList.toggle('framed',a>.2||e>.05||ci>.05);
   /* which portrait: one round at the top, then the project's own */
-  if(ready&&intro>=OPEN){if(!autoAt)autoAt=now;if(!still&&q<.02&&auto<PORTRAITS.length&&now-autoAt>3.2){auto++;autoAt=now}
+  if(ready&&intro>=OPEN&&!document.documentElement.dataset.slide){if(!autoAt)autoAt=now;if(!still&&q<.02&&auto<PORTRAITS.length&&now-autoAt>3.2){auto++;autoAt=now}
     if(e>.3)wave&&PORTRAITS[PORTRAIT_HELLO]?show(PORTRAIT_HELLO,'coral'):show(PORTRAITS[PORTRAIT_END]?PORTRAIT_END:0,'sky');else if(ci>.3)show(CV.portrait,'sky');else if(active)show(active.pr.portrait,active.pr.color);else if(hover&&q>.4)show(hover.i,hover.c,true);else show(q<.02?auto%PORTRAITS.length:0,PROJECTS[auto%N].color)}
   paint(f[2],f[3]);
   css(hd,{opacity:Math.min(ramp(intro,2,2.5),1-ramp(-er.top,10,90)),visibility:er.top<-90?'hidden':'visible'});hd.style.setProperty('--h',under?under.pr.c.t:'var(--ink)');hd.style.setProperty('--hg',under?under.pr.c.g:'#fff');hd.style.setProperty('--in',Math.max(s*(1-e)*(1-ci),0)*(1-cvIn*(1-ramp(tp,2.45,2.7)))*(av+12)+'px');
   const vr=$('#cv-section').getBoundingClientRect();hd.classList.toggle('solid',vr.top<40&&vr.bottom>60);face.style.zIndex=vr.top<40&&vr.bottom>60&&ci<.4&&e<.4?24:20;cvPage.draw();
   drawn()}
 let last=performance.now();const loop=n=>{draw(Math.min(.05,(n-last)/1000));last=n;requestAnimationFrame(loop)};
-const goProjects=()=>{if(location.hash==='#projects')scrollTo(0,($('#top').offsetHeight-H)*.9)};addEventListener('hashchange',goProjects);$$('a[href="#projects"]').forEach(x=>x.onclick=()=>setTimeout(goProjects));
 addEventListener('load',()=>document.querySelectorAll('img').forEach(i=>i.decode().catch(()=>{})));addEventListener('resize',()=>{size();redraw()});
 size();draw(0);
-if(location.hash&&document.getElementById(location.hash.slice(1)))document.getElementById(location.hash.slice(1)).scrollIntoView({behavior:'instant'});goProjects();
+if(location.hash&&document.getElementById(location.hash.slice(1)))document.getElementById(location.hash.slice(1)).scrollIntoView({behavior:'instant'});jumps(draw);
 /* after a language switch: the same place, and the curtain opens once photo, font and CV are there */
 if(arrived){toPlace();size();redraw();draw(.016)}
 document.documentElement.classList.remove('wait');requestAnimationFrame(loop);

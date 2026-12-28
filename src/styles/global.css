@@ -1,6 +1,5 @@
 :root{color-scheme:light;--ink:#0c2b36;--soft:#4f6871;--g1:#0f4756;--t1:#fff;--g2:#ff7a5c;--t2:#0c2b36;--g3:#d9efec;--t3:#0c2b36;--line:#bfe0dc;--blue:#155dfc;--red:#e2001a;--paper:#f8f6ea;--green:#1e5c3c;--ochre:#b9801a}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:2px}
@@ -181,9 +180,29 @@ article ul{list-style:none;margin-top:14px;max-width:38em}article li{padding-lef
 }
 
 @media(max-width:359px){nav a[href="#contact"]{display:none}}
+/* too narrow for the names of all projects */
+@media(min-width:821px) and (max-width:959px){nav a.p{display:none}}
 @media(min-width:821px) and (max-width:1080px){header{font-size:15px}nav{gap:18px}.lang{margin-left:18px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.lane a,#stops span,.lang.moves::before{transition:none}}
+/* links inside the page: the old part slides out, the new one follows it (src/scripts/jump.js). The menu stays where it is. */
+[data-slide] header{view-transition-name:menu}.carry #face{view-transition-name:photo}
+[tabindex="-1"]:focus{outline:none}
+::view-transition{background:var(--ink)}
+::view-transition-group(root){animation:none}
+::view-transition-old(root),::view-transition-new(root){animation:.8s cubic-bezier(.65,0,.2,1) both slide-out;mix-blend-mode:normal;--to:-100%}
+::view-transition-new(root){animation-name:slide-in}
+[data-slide=up]::view-transition-old(root),[data-slide=up]::view-transition-new(root){--to:100%}
+@keyframes slide-out{to{transform:translateY(var(--to))}}
+@keyframes slide-in{from{transform:translateY(calc(var(--to)*-1))}}
+::view-transition-group(photo){animation-duration:.8s;animation-timing-function:cubic-bezier(.65,0,.2,1)}
+::view-transition-old(photo),::view-transition-new(photo){height:100%;object-fit:cover;animation-duration:.4s;animation-delay:.2s}
+/* the menu takes its new colour when the new part reaches it */
+::view-transition-old(menu),::view-transition-new(menu){animation-duration:.2s;animation-delay:.45s}
+[data-slide=up]::view-transition-old(menu),[data-slide=up]::view-transition-new(menu){animation-delay:.2s}
+@media(prefers-reduced-motion:reduce){.btn,.lane a,#stops span,.lang.moves::before{transition:none}}
 
+/* Tellerwoche: the days of the week, and the phone */
+#days i{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#plate{position:absolute;padding:7px;background:#000;box-shadow:0 40px 90px -20px #000c}#plate>div{position:relative;height:100%;overflow:hidden;border-radius:inherit}#plate img{position:absolute;left:0;top:0;width:100%;height:100%}
 .shot{position:absolute;overflow:hidden;background:#fff;box-shadow:0 40px 90px -30px #04202acc}
 .shot img{position:absolute;left:0;top:0;transform-origin:0 0}
 .shot[data-missing]::after{content:attr(data-missing);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#0c2b36;background:#fff;font-weight:600}

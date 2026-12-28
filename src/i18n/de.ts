@@ -9,7 +9,7 @@ export const de: Texts = {
   page: {
     title: 'Lucio Orlando, Full-Stack-Entwickler',
     description: 'Lucio Orlando, Full-Stack-Entwickler und Gründer von DivePilot. Projekte, eine Weltreise und ein CV zum Herunterladen.',
-    shared: 'DivePilot, typst-swiss und Rappenspalter: was ich entwickle, und mein CV.',
+    shared: 'DivePilot, typst-swiss, Rappenspalter und Tellerwoche: was ich entwickle, und mein CV.',
   },
   menu: { projects: 'Projekte', trip: 'Reise', cv: 'CV', contact: 'Kontakt', language: 'Sprache' },
   opening: {
@@ -47,13 +47,24 @@ export const de: Texts = {
     },
     rappen: {
       line: 'Zehn Minuten im Monat für das Geld zu zweit',
-      about: 'Läuft auf dem eigenen Computer, ohne Verbindung zur Bank. TypeScript, React, NestJS, PostgreSQL. Neu seit Dezember 2026.',
+      about: 'Läuft auf dem eigenen Computer, ohne Verbindung zur Bank. TypeScript, React, NestJS, PostgreSQL.',
       links: [['Rappenspalter auf GitHub', 'https://github.com/lucio-orlando/rappenspalter']],
       steps: [
         ['Was die Bank schickt', 'Eine Kartenabrechnung, die niemand lesen will. Der gezeigte Haushalt ist erfunden.'],
         ['Nach Kategorien sortiert', 'Die App räumt jede Zeile auf und kennt die meisten Läden schon. Beim Rest fragt sie einmal pro Laden.'],
         ['Durch zwei geteilt', 'Je zur Hälfte oder nach Lohn. Die App weiss, wer wem etwas schuldet.'],
         ['Ein Ziel für den nächsten Monat', 'Zehn Minuten im Monat, dann einigen sich beide auf ein Ziel.'],
+      ],
+    },
+    tellerwoche: {
+      line: 'Plant das Essen einer Woche für einen Haushalt',
+      about: 'Läuft in Docker auf einem Server zu Hause. TypeScript, Next.js, React, PostgreSQL.',
+      links: [['Tellerwoche auf GitHub', 'https://github.com/lucio-orlando/tellerwoche']],
+      steps: [
+        ['Jeder Tag hat seine Farbe', 'Was es gibt und wer mitisst, auf einen Blick. Die App spricht fünf Sprachen, der gezeigte Haushalt ist erfunden.'],
+        ['Ein Gericht, für alle die passende Portion', 'Wer ein Kalorienziel hat, bekommt so viel, wie dazu passt. Die Nährwerte stammen aus der Schweizer Datenbank.'],
+        ['Die Einkaufsliste folgt dem Plan', 'Darauf steht, was die Gerichte brauchen und zu Hause fehlt. Die Farben zeigen, für welchen Tag.'],
+        ['Schritt für Schritt kochen', 'In grosser Schrift, und am Schluss sagt die App, wie viel auf welchen Teller kommt.'],
       ],
     },
   },
@@ -200,6 +211,12 @@ export const de: Texts = {
       goal: 'Unser Ziel für nächsten Monat',
       cook: 'Sonntags für Montag kochen',
       month: 'Rappenspalter, was dem Haushalt im November geblieben ist',
+    },
+    week: {
+      days: 'Tellerwoche, eine Woche von Montag bis Sonntag, jeder Tag in seiner Farbe',
+      portions: 'Ein Abendessen auf dem Handy, aufgeteilt auf Anna, Beat und Mia',
+      shopping: 'Die Einkaufsliste auf dem Handy, mit den Tagen in ihren Farben',
+      cooking: 'Kochen mit dem Handy, Schritt 4 von 5 in grosser Schrift',
     },
   },
 };

@@ -9,7 +9,7 @@ export const en = {
   page: {
     title: 'Lucio Orlando, full-stack developer',
     description: 'Lucio Orlando, full-stack developer and founder of DivePilot. Projects, a world trip and a CV to download.',
-    shared: 'DivePilot, typst-swiss and Rappenspalter: what I build, and my CV.',
+    shared: 'DivePilot, typst-swiss, Rappenspalter and Tellerwoche: what I build, and my CV.',
   },
   menu: { projects: 'Projects', trip: 'Trip', cv: 'CV', contact: 'Contact', language: 'Language' },
   opening: {
@@ -47,13 +47,24 @@ export const en = {
     },
     rappen: {
       line: 'Ten minutes a month for the money of two',
-      about: 'Runs on your own computer, without a bank connection. TypeScript, React, NestJS, PostgreSQL. New since December 2026.',
+      about: 'Runs on your own computer, without a bank connection. TypeScript, React, NestJS, PostgreSQL.',
       links: [['Rappenspalter on GitHub', 'https://github.com/lucio-orlando/rappenspalter']],
       steps: [
         ['What the bank sends you', 'A card bill nobody wants to read. The household shown here is invented.'],
         ['Sorted into a month', 'The app cleans up each line and knows most shops by itself. The rest it asks once per shop.'],
         ['Split between two', 'Half each or by salary. It keeps track of who owes whom.'],
         ['One thing to change', 'Ten minutes a month, then you both pick one goal for the next.'],
+      ],
+    },
+    tellerwoche: {
+      line: 'Plans the week’s meals for one household',
+      about: 'Runs in Docker on a server at home. TypeScript, Next.js, React, PostgreSQL.',
+      links: [['Tellerwoche on GitHub', 'https://github.com/lucio-orlando/tellerwoche']],
+      steps: [
+        ['A colour for every day', 'What’s for dinner, and who eats it. The app speaks five languages, here German, and the household is invented.'],
+        ['One dish, a portion for each', 'Everyone gets a share that fits their calorie goal. The food values come from the Swiss database.'],
+        ['The list follows the plan', 'It holds what the meals need and the kitchen doesn’t have. The colours say which day it’s for.'],
+        ['One step at a time', 'Large type for cooking, and at the end the app says how much goes on each plate.'],
       ],
     },
   },
@@ -200,6 +211,12 @@ export const en = {
       goal: 'Our goal for next month',
       cook: 'Cook on Sundays for Monday',
       month: 'Rappenspalter, what the household kept in November',
+    },
+    week: {
+      days: 'Tellerwoche, a week from Monday to Sunday with each day in its own colour',
+      portions: 'A dinner on a phone, divided between Anna, Beat and Mia',
+      shopping: 'The shopping list on a phone, with the days in their colours',
+      cooking: 'Cooking on a phone, step 4 of 5 in large type',
     },
   },
 } as const;

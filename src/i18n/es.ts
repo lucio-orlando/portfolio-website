@@ -9,7 +9,7 @@ export const es: Texts = {
   page: {
     title: 'Lucio Orlando, desarrollador full-stack',
     description: 'Lucio Orlando, desarrollador full-stack y fundador de DivePilot. Proyectos, una vuelta al mundo y un CV para descargar.',
-    shared: 'DivePilot, typst-swiss y Rappenspalter: lo que desarrollo, y mi CV.',
+    shared: 'DivePilot, typst-swiss, Rappenspalter y Tellerwoche: lo que desarrollo, y mi CV.',
   },
   menu: { projects: 'Proyectos', trip: 'Viaje', cv: 'CV', contact: 'Contacto', language: 'Idioma' },
   opening: {
@@ -47,13 +47,24 @@ export const es: Texts = {
     },
     rappen: {
       line: 'Diez minutos al mes para el dinero de dos',
-      about: 'Funciona en la propia computadora, sin conexión con el banco. TypeScript, React, NestJS, PostgreSQL. Nuevo desde diciembre de 2026.',
+      about: 'Funciona en la propia computadora, sin conexión con el banco. TypeScript, React, NestJS, PostgreSQL.',
       links: [['Rappenspalter en GitHub', 'https://github.com/lucio-orlando/rappenspalter']],
       steps: [
         ['Lo que manda el banco', 'Un estado de cuenta que nadie quiere leer. El hogar que se muestra es inventado.'],
         ['Ordenado por categorías', 'La app limpia cada línea y ya conoce casi todas las tiendas. Por las demás pregunta una sola vez.'],
         ['Repartido entre dos', 'A medias o según el sueldo. La app sabe quién le debe a quién.'],
         ['Una cosa que cambiar', 'Diez minutos al mes, y luego se elige entre los dos una meta para el siguiente.'],
+      ],
+    },
+    tellerwoche: {
+      line: 'Planifica las comidas de la semana para un hogar',
+      about: 'Funciona con Docker en un servidor en casa. TypeScript, Next.js, React, PostgreSQL.',
+      links: [['Tellerwoche en GitHub', 'https://github.com/lucio-orlando/tellerwoche']],
+      steps: [
+        ['Cada día tiene su color', 'Qué se come y quién come. La app habla cinco idiomas, aquí alemán, y el hogar que se muestra es inventado.'],
+        ['Un plato, una porción para cada quien', 'Cada persona recibe lo que corresponde a su meta de calorías. Los valores vienen de la base de datos suiza.'],
+        ['La lista sigue al plan', 'Tiene lo que piden las comidas y falta en casa. Los colores dicen para qué día es.'],
+        ['Cocinar paso a paso', 'En letra grande, y al final la app dice cuánto va en cada plato.'],
       ],
     },
   },
@@ -200,6 +211,12 @@ export const es: Texts = {
       goal: 'Nuestra meta para el próximo mes',
       cook: 'Cocinar el domingo para el lunes',
       month: 'Rappenspalter, lo que le quedó al hogar en noviembre',
+    },
+    week: {
+      days: 'Tellerwoche, una semana de lunes a domingo, cada día con su color',
+      portions: 'Una cena en el celular, repartida entre Anna, Beat y Mia',
+      shopping: 'La lista de compras en el celular, con los días en sus colores',
+      cooking: 'Cocinar con el celular, paso 4 de 5 en letra grande',
     },
   },
 };

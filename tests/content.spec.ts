@@ -39,6 +39,19 @@ for (const { lang, path, pdf } of LANGS) {
       expect(cut).toEqual([]);
     });
 
+    test('the menu fits every window', async ({ page }) => {
+      await visit(page, path);
+      /* inside a chapter, where the small portrait takes room too */
+      await page.evaluate(() => window.scrollTo({ top: document.querySelector<HTMLElement>('.ch')!.offsetTop + 200, behavior: 'instant' }));
+      for (const width of [360, 821, 959, 960, 1080, 1081, 1280]) {
+        await page.setViewportSize({ width, height: 700 });
+        await expect.poll(() => page.evaluate(() => {
+          const links = [...document.querySelectorAll<HTMLElement>('header a')].filter((a) => a.offsetParent).map((a) => ({ text: a.textContent!.trim(), box: a.getBoundingClientRect() }));
+          return links.filter(({ box }, i) => box.right > innerWidth || box.height > 50 || (links[i + 1] && box.right > links[i + 1].box.left + 1)).map(({ text }) => text);
+        }), `${width} pixels wide`).toEqual([]);
+      }
+    });
+
     test('downloads all three CVs, this language first', async ({ page }) => {
       await visit(page, path);
       const buttons = page.locator('.cv-head .btn');

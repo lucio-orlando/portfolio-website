@@ -1,7 +1,7 @@
 import {$,$$,clamp,lerp,ease,out,ramp,R,mix,still,css,box,W,H,ph,L,redraw,texts,esc} from './lib.js';
 import {file,sheetFile} from '../paths';
 
-/* How each chapter moves. SCENES.screens is the ready-made one for every new project; the other three were made for one project each.
+/* How each chapter moves. SCENES.screens is the ready-made one for every new project; the others were made for one project each.
    A scene gets its stage element and gives back size() and draw(p). p runs from 0 (first step) to the last step while the visitor scrolls. */
 export const SCENES={};
 /* what the first picture waits for after a language switch */
@@ -154,3 +154,42 @@ return{
     rowsEl.style.fontSize=clamp(L.rows[3]/cats.h*.52,12,21)+'px';
   },
   draw:rappen}};
+
+/* ---------- Tellerwoche: the seven days come in one by one, then the days a step is about stand next to the phone ---------- */
+SCENES.week=stage=>{
+const say=texts.scenes.week,DAYS=7,THU=3;
+/* the two pictures of the week, and where each day begins in them: columns on a wide screen, bands on a phone */
+const WIDE={src:'tw-week.webp',w:2040,h:1350,bar:115,cuts:[0,233,464,696,1344,1577,1808,2040]},BANDS={src:'tw-week-phone.webp',w:780,h:1688,cuts:[137,224,312,400,1224,1336,1448,1560]};
+stage.insertAdjacentHTML('beforeend',`<div id="days" role="img" aria-label="${esc(say.days)}">${'<i></i>'.repeat(DAYS+2)}</div>
+  <div id="plate"><div>${['portions','shopping','cooking'].map(n=>`<img src="${file(`tw-${n}.webp`)}" alt="${esc(say[n])}">`).join('')}</div></div>`);
+const parts=[...$('#days').children],days=parts.slice(0,DAYS),bar=parts[DAYS],foot=parts[DAYS+1],phone=$('#plate'),screens=$$('#plate img');
+/* the days that belong to each step; the shopping list is for today and the days after it */
+const SHOWN=[[0,6],[THU,THU],[THU,6],[THU,THU]],shown=(s,i)=>i>=SHOWN[s][0]&&i<=SHOWN[s][1];
+let at=[],dev=[0,0,0,0];
+const cut=(e,P,[x,y,w,h])=>css(e,{width:w+'px',height:h+'px',background:`url(${file(P.src)}) ${-x}px ${-y}px/${P.w}px ${P.h}px`});
+const put=(e,[x,y,k])=>e.style.transform=`translate(${x}px,${y}px) scale(${k})`;
+return{
+  size(){const{x0,aw,top,ah}=L,P=ph?BANDS:WIDE;
+    const dh=ph?ah:Math.min(H*.8,aw*.98),dw=dh*780/1688;dev=[ph?(W-dw)/2:x0+aw-dw,ph?top:(H-dh)/2+10,dw,dh];box(phone,dev);phone.style.borderRadius=dw*.115+'px';
+    if(ph){const k=dw/P.w;days.forEach((e,i)=>cut(e,P,[0,P.cuts[i],P.w,P.cuts[i+1]-P.cuts[i]]));cut(bar,P,[0,0,P.w,P.cuts[0]]);cut(foot,P,[0,P.cuts[DAYS],P.w,P.h-P.cuts[DAYS]]);
+      at=[0,1,2,3].map(()=>days.map((_,i)=>[dev[0],dev[1]+P.cuts[i]*k,k]));at.bar=[dev[0],dev[1],k];at.foot=[dev[0],dev[1]+P.cuts[DAYS]*k,k];return}
+    const k=Math.min(aw/P.w,ah/P.h),bx=x0+aw-P.w*k,by=(H-P.h*k)/2+10,rows=P.h-P.bar,gap=clamp(aw*.035,16,40),free=aw-dw-gap;
+    days.forEach((e,i)=>cut(e,P,[P.cuts[i],P.bar,P.cuts[i+1]-P.cuts[i],rows]));cut(bar,P,[0,0,P.w,P.bar]);css(foot,{width:0,background:'none'});at.bar=[bx,by,k];at.foot=[0,0,1];
+    at=Object.assign(SHOWN.map(([a,b],s)=>days.map((_,i)=>{if(!s)return[bx+P.cuts[i]*k,by+P.bar*k,k];
+      const wide=P.cuts[b+1]-P.cuts[a],q=Math.min(free/wide,dh*.94/rows);return[dev[0]-gap-(P.cuts[b+1]-P.cuts[i])*q,(H-rows*q)/2+10,q]})),{bar:at.bar,foot:at.foot});
+  },
+  draw(p){
+    const s=clamp(Math.floor(p),0,2),covered=ph&&p>=.95;
+    days.forEach((e,i)=>{
+      const come=still?1:R(p,-.8+i*.05,-.48+i*.05),A=at[s][i],B=at[s+1][i],a=shown(s,i),b=shown(s+1,i),far=Math.abs(i-THU),from=(a?3-far:far)*.035,f=R(p-s,.4+from,.76+from);
+      /* a day that is not needed stays where it was, or already waits where it will be needed, below the window or beside it */
+      const v=mix(a||!b?A:B,b||!a?B:A,f),away=a&&b?0:a?f:b?1-f:1,side=i%2?1:-1;
+      if(ph){v[0]+=side*W*(away+1-come)}else v[1]+=H*1.05*(away+1-come);
+      if(a&&!b){v[2]=A[2];if(!ph)v[0]=A[0]}
+      e.style.visibility=away>=1||come<=0||covered?'hidden':'visible';put(e,v)});
+    const gone=R(p,.38,.66),here=still?1:R(p,-.8,-.5);
+    [[bar,at.bar,-1],[foot,at.foot,1]].forEach(([e,[x,y,k],d])=>{e.style.visibility=gone<1&&here>0?'visible':'hidden';put(e,[x,y+d*(gone+1-here)*H*(ph&&d<0?0:.3),k]);e.style.opacity=(1-gone)*here});
+    const up=R(p,.45,.92);css(phone,{transform:`translateY(${(1-up)*(H-dev[1]+20)}px)`,visibility:up>0?'visible':'hidden'});
+    /* the phone turns its pages like the app does */
+    const page=p<2?R(p,1.4,1.8):1+R(p,2.4,2.8);screens.forEach((m,i)=>{m.style.transform=`translateX(${(i-page)*100}%)`;m.style.visibility=Math.abs(i-page)<1?'visible':'hidden'});
+  }}};

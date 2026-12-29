@@ -1,0 +1,6 @@
+# svgo (part of Astro) still asks for older versions of these, which have known security problems.
+# They can go once "pnpm why css-what domutils" shows these versions without them.
+overrides:
+  css-select: ^7.0.0
+  css-what: ^8.1.0
+  domutils: ^4.1.0

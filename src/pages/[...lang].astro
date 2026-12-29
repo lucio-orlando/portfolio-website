@@ -40,7 +40,7 @@ const tones = ['#0f4756', '#ff7a5c', '#d9efec', '#a9dfe6'], strips = Array.from(
 <div id="curtain" aria-hidden="true">{strips.map((c) => <i style={`background:${c}`}></i>)}</div>
 <div id="face" aria-hidden="true"><canvas></canvas>{PORTRAIT_NOTE && <small>{t.opening.photo}</small>}</div>
 <Header lang={lang} />
-<main>
+<main id="content">
   <Opening lang={lang} />
   {PROJECTS.map((p) => <Chapter id={p.id} name={p.title ?? p.name} color={p.color} scene={p.scene} {...texts[p.id]} />)}
   <Chapter id={TRIP.id} color={TRIP.color} scene={TRIP.scene} {...t.trip} />

@@ -59,6 +59,6 @@ test('every project in the list opens its chapter', async ({ page }) => {
   for (const hash of links) {
     await page.evaluate((h) => document.querySelector<HTMLElement>(`#index a[href="${h}"]`)!.click(), hash);
     await arrived(page, hash);
-    await expect(page.locator(`${hash} .steps > div`).first()).toBeVisible();
+    await expect(page.locator(`${hash} .steps > div`).first()).toHaveCSS('opacity', '1');
   }
 });

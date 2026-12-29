@@ -12,5 +12,10 @@ export const rise=(ws,v)=>ws.forEach((w,i)=>w.style.setProperty('--v',out(v*(1+w
 /* the size of the window; ph is true on phones; L holds the places the scenes share */
 export let W=0,H=0,ph=false;export const L={};
 export const setSize=(w,h)=>{W=w;H=h;ph=w<=820};
+/* Pictures come chapter by chapter, see main.js: a scene writes data-src instead of src, and data-back for a background. */
+export const fill=el=>{const all=[...el.querySelectorAll('[data-src]')];el.querySelectorAll('[data-back]').forEach(e=>{e.style.backgroundImage=`url(${e.dataset.back})`;delete e.dataset.back});
+  return Promise.all(all.map(i=>{i.src=i.dataset.src;delete i.dataset.src;return i.decode().catch(()=>{})}))};
 /* the next frame is drawn without easing */
-export let first=true;export const redraw=()=>{first=true},drawn=()=>{first=false};
+export let first=true;export const redraw=()=>{first=true;wake()},drawn=()=>{first=false};
+/* when nothing moves, nothing is drawn: wake starts it again. onWake is told so, that is the loop in main.js */
+export let awake=true;let told=()=>{};export const wake=()=>{awake=true;told()},rest=()=>{awake=false},onWake=f=>{told=f};

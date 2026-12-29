@@ -12,6 +12,7 @@ img{display:block;max-width:none}
 
 header{position:fixed;inset:0 0 auto;z-index:23;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;color:var(--h,var(--ink));font-size:16px;font-weight:600}
 header a{text-decoration:none;padding:12px 0}
+header .skip{position:absolute;left:4vw;top:10px;z-index:1;padding:12px 18px;background:var(--ink);color:#fff}header .skip:not(:focus){transform:translateY(-80px)}
 header a:hover{text-decoration:underline}
 header .me{padding-left:var(--in,0px)}
 nav{display:flex;gap:26px;margin-left:auto}
@@ -49,7 +50,8 @@ h1{position:absolute;z-index:22;left:4vw;bottom:5vh;font-weight:800;font-size:cl
 .side{position:absolute;z-index:3;left:4vw;top:0;bottom:0;width:25vw;min-width:270px;padding:13vh 0 6vh;display:flex;flex-direction:column}
 .side h2{font-size:clamp(40px,5vw,84px);line-height:.92;letter-spacing:-.05em;font-weight:800;margin-left:-.04em}
 .steps{position:relative;flex:1;margin-top:9vh}
-.steps>div{position:absolute;inset:0 0 auto;visibility:hidden}
+/* the texts of the other steps are only see-through, so that screen readers can read the whole chapter */
+.steps>div{position:absolute;inset:0 0 auto;opacity:0;pointer-events:none;user-select:none}.steps>.on{opacity:1;pointer-events:auto;user-select:auto}
 .steps h3{font-size:clamp(24px,2.1vw,34px);line-height:1.1;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
 .steps p{margin-top:14px;font-size:18px;line-height:1.45;opacity:var(--o,1);max-width:22em}
 .meta{font-size:15px;line-height:1.45}
@@ -201,8 +203,25 @@ article ul{list-style:none;margin-top:14px;max-width:38em}article li{padding-lef
 @media(prefers-reduced-motion:reduce){.btn,.lane a,#stops span,.lang.moves::before{transition:none}}
 
 /* Tellerwoche: the days of the week, and the phone */
-#days i{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#days i{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;background-image:var(--week,none);background-repeat:no-repeat}
 #plate{position:absolute;padding:7px;background:#000;box-shadow:0 40px 90px -20px #000c}#plate>div{position:relative;height:100%;overflow:hidden;border-radius:inherit}#plate img{position:absolute;left:0;top:0;width:100%;height:100%}
 .shot{position:absolute;overflow:hidden;background:#fff;box-shadow:0 40px 90px -30px #04202acc}
 .shot img{position:absolute;left:0;top:0;transform-origin:0 0}
 .shot[data-missing]::after{content:attr(data-missing);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#0c2b36;background:#fff;font-weight:600}
+
+
+/* without scripts: a plain page from top to bottom, with every text */
+html:not(.js){
+ & #face,& #curtain,& .ticks,& .tl,& #frame1,& #frame2{display:none}
+ & header{position:absolute}
+ & #top,& .ch{height:auto!important}
+ & .stage{position:relative;height:auto;overflow:visible}
+ & #open{display:flex;flex-direction:column;gap:32px;padding:110px 4vw 60px}
+ & h1,& #sub,& #index,& #frame0,& .side,& .steps>div{position:static;inset:auto;transform:none;width:auto}
+ & #frame0{height:auto;order:-1}& #frame0 img{width:100%;height:auto}
+ & #index li{background:var(--c)}& #index li a{margin:0}& #index li a::before{display:none}
+ & .side{height:auto;padding:80px 4vw}
+ & .steps{flex:none;height:auto;margin:36px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:32px}
+ & .steps>div{opacity:1;pointer-events:auto;user-select:auto}
+ & .cv-head,& #contact{grid-template-columns:minmax(0,1fr)}
+}

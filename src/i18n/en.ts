@@ -8,15 +8,18 @@ export const en = {
   /* browser tab, search engines and shared links */
   page: {
     title: 'Lucio Orlando, full-stack developer',
-    description: 'Lucio Orlando, full-stack developer and founder of DivePilot. Projects, a world trip and a CV to download.',
+    description: 'Lucio Orlando, full-stack developer and founder of DivePilot. Projects with TypeScript, React, NestJS and PostgreSQL, a world trip and a CV to download.',
     shared: 'DivePilot, typst-swiss, Rappenspalter and Tellerwoche: what I build, and my CV.',
   },
-  menu: { projects: 'Projects', trip: 'Trip', cv: 'CV', contact: 'Contact', language: 'Language' },
+  menu: { projects: 'Projects', trip: 'Trip', cv: 'CV', contact: 'Contact', language: 'Language', skip: 'Skip to the content' },
+  /* an address that does not exist: title, text, button */
+  notFound: ['Page not found', 'Nothing is at this address. The projects, the CV and the contact are all on the start page.', 'Go to the start page'],
   opening: {
     role: 'Full-stack developer and founder of DivePilot',
     /* count is the number of projects */
     intro: (count: number) => 'I build software from the database to the last pixel. ' + (count === 1 ? 'This one is mine.' : `These ${numbers[count] ?? count} are mine.`),
     photo: 'Demo photo by Vitaly Gariev, Unsplash',
+    portrait: 'Portrait of Lucio Orlando',
   },
 
   /* one entry per project in src/data/projects.ts, under the same id. steps are [title, text], links are [text, address]. */

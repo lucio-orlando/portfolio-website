@@ -46,7 +46,7 @@ for (const { lang, path, pdf } of LANGS) {
       for (const width of [360, 821, 959, 960, 1080, 1081, 1280]) {
         await page.setViewportSize({ width, height: 700 });
         await expect.poll(() => page.evaluate(() => {
-          const links = [...document.querySelectorAll<HTMLElement>('header a')].filter((a) => a.offsetParent).map((a) => ({ text: a.textContent!.trim(), box: a.getBoundingClientRect() }));
+          const links = [...document.querySelectorAll<HTMLElement>('header a:not(.skip)')].filter((a) => a.offsetParent).map((a) => ({ text: a.textContent!.trim(), box: a.getBoundingClientRect() }));
           return links.filter(({ box }, i) => box.right > innerWidth || box.height > 50 || (links[i + 1] && box.right > links[i + 1].box.left + 1)).map(({ text }) => text);
         }), `${width} pixels wide`).toEqual([]);
       }

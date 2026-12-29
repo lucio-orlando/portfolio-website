@@ -8,15 +8,18 @@ export const de: Texts = {
   /* browser tab, search engines and shared links */
   page: {
     title: 'Lucio Orlando, Full-Stack-Entwickler',
-    description: 'Lucio Orlando, Full-Stack-Entwickler und Gründer von DivePilot. Projekte, eine Weltreise und ein CV zum Herunterladen.',
+    description: 'Lucio Orlando, Full-Stack-Entwickler und Gründer von DivePilot. Projekte mit TypeScript, React, NestJS und PostgreSQL, eine Weltreise und ein CV zum Herunterladen.',
     shared: 'DivePilot, typst-swiss, Rappenspalter und Tellerwoche: was ich entwickle, und mein CV.',
   },
-  menu: { projects: 'Projekte', trip: 'Reise', cv: 'CV', contact: 'Kontakt', language: 'Sprache' },
+  menu: { projects: 'Projekte', trip: 'Reise', cv: 'CV', contact: 'Kontakt', language: 'Sprache', skip: 'Zum Inhalt' },
+  /* an address that does not exist: title, text, button */
+  notFound: ['Seite nicht gefunden', 'Unter dieser Adresse gibt es nichts. Projekte, CV und Kontakt sind alle auf der Startseite.', 'Zur Startseite'],
   opening: {
     role: 'Full-Stack-Entwickler und Gründer von DivePilot',
     /* count is the number of projects */
     intro: (count: number) => 'Ich baue Software, von der Datenbank bis zum letzten Pixel. ' + (count === 1 ? 'Dieses Projekt ist von mir.' : `Diese ${numbers[count] ?? count} sind von mir.`),
     photo: 'Demo-Foto von Vitaly Gariev, Unsplash',
+    portrait: 'Porträt von Lucio Orlando',
   },
 
   /* one entry per project in src/data/projects.ts, under the same id. steps are [title, text], links are [text, address]. */

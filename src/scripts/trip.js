@@ -14,7 +14,7 @@ const at=(l,t)=>[(1-t)**2*l.a.x+2*t*(1-t)*l.cx+t*t*l.x2,(1-t)**2*l.a.y+2*t*(1-t)
 let shapes=[],box0=[0,0,1,1],d=1,lastP=0;
 const read=countries=>{const dec=(s,o)=>{const r=[];let[px,py]=o;for(let i=0;i<s.length;i+=2){let x=s.charCodeAt(i)-64,y=s.charCodeAt(i+1)-64;x=(x>>1)^-(x&1);y=(y>>1)^-(y&1);px+=x;py+=y;r.push([px/1024,py/1024])}return r};
   shapes=countries.map(f=>{const path=new Path2D(),ring=(s,o)=>{(typeof s==='string'?dec(s,o):s).forEach(([x,y],i)=>path[i?'lineTo':'moveTo'](x,Y(clamp(y,-60,84))));path.closePath()};f.shape.forEach((c,i)=>typeof c==='string'?ring(c,f.from[i]):c.forEach((e,k)=>ring(e,f.from?.[i][k])));return{path,i:stops.findIndex(s=>s.n===f.name)}});draw(lastP)};
-fetch(file('world.json')).then(r=>r.json()).then(read).catch(()=>{});
+const load=()=>fetch(file('world.json')).then(r=>r.json()).then(read).catch(()=>{});
 const ends=trip.views.map(s=>stops.findLastIndex(x=>x.n===s.until));
 function draw(p){lastP=p;
   const n=trip.views.length,i=clamp(Math.floor(p),0,n-2),f=R(p-i,.12,.96),A=trip.views[i].view,B=trip.views[i+1].view,far=Math.abs(A[0]-B[0])>90&&Math.max(A[2],B[2])<200;
@@ -33,4 +33,4 @@ function draw(p){lastP=p;
   if(stops[cur])tag(stops[cur],1-ramp(Math.abs(pos-cur),.32,.5));
   words.forEach((e,j)=>e.classList.toggle('on',pos>=stops.findIndex(s=>s.n===names[j])-.3));
 }
-return{size(){const{x0}=L;box0=ph?[0,250,W,H-250-150]:[x0-30,0,W-x0+30,H-(H*.13)];d=Math.min(devicePixelRatio||1,2);map.width=box0[2]*d;map.height=box0[3]*d;box(map,box0);css(list,ph?{left:'20px',right:'20px',bottom:'52px'}:{left:x0+'px',right:'4vw',bottom:'5vh'})},draw}};
+return{size(){const{x0}=L;box0=ph?[0,250,W,H-250-150]:[x0-30,0,W-x0+30,H-(H*.13)];d=Math.min(devicePixelRatio||1,2);map.width=box0[2]*d;map.height=box0[3]*d;box(map,box0);css(list,ph?{left:'20px',right:'20px',bottom:'52px'}:{left:x0+'px',right:'4vw',bottom:'5vh'})},load,draw}};

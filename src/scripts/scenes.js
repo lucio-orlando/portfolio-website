@@ -1,18 +1,16 @@
-import {$,$$,clamp,lerp,ease,out,ramp,R,mix,still,css,box,W,H,ph,L,redraw,texts,esc} from './lib.js';
+import {$,$$,clamp,lerp,ease,out,ramp,R,mix,still,css,box,W,H,ph,L,redraw,wake,texts,esc} from './lib.js';
 import {file,sheetFile} from '../paths';
 
 /* How each chapter moves. SCENES.screens is the ready-made one for every new project; the others were made for one project each.
-   A scene gets its stage element and gives back size() and draw(p). p runs from 0 (first step) to the last step while the visitor scrolls. */
+   A scene gets its stage element and gives back size() and draw(p), and load() when it needs more than the pictures in its elements. p runs from 0 (first step) to the last step while the visitor scrolls. */
 export const SCENES={};
-/* what the first picture waits for after a language switch */
-export const loading=[];
 
 /* ---------- screens: one frame that changes its shape from step to step, zooms into a part, and wipes to the next picture ---------- */
 SCENES.screens=(stage,project)=>{
 const frame=document.createElement('div');frame.className='shot';stage.append(frame);
 const pics={};let last=null;
 const titles=[...stage.querySelectorAll('.steps h3')].map(h=>h.ariaLabel||h.textContent);
-const steps=project.pictures.map((s,n)=>{const src=s.image||last;last=src;if(src&&!pics[src]){const i=new Image();i.alt=titles[n];i.onload=()=>{measure();redraw()};i.onerror=()=>{i.dataset.missing='Picture not found: '+src};i.src=file(src);frame.append(i);pics[src]=i}return{img:pics[src],zoom:s.zoom||[0,0,1,1]}});
+const steps=project.pictures.map((s,n)=>{const src=s.image||last;last=src;if(src&&!pics[src]){const i=new Image();i.alt=titles[n];i.onload=()=>{measure();redraw()};i.onerror=()=>{i.dataset.missing='Picture not found: '+src};i.dataset.src=file(src);frame.append(i);pics[src]=i}return{img:pics[src],zoom:s.zoom||[0,0,1,1]}});
 const shape=s=>s.img&&s.img.naturalWidth?s.img.naturalWidth/s.img.naturalHeight:1.6;
 const fit=s=>{const{x0,aw,top,ah}=L,r=shape(s)*s.zoom[2]/s.zoom[3],w=Math.min(aw,ah*r),h=w/r;return[x0+(aw-w)*(ph?.5:r<1?.5:1),ph?top:(H-h)/2+10,w,h]};
 const place=(i,[fx,fy,fw,fh],[,,w,h],r)=>{const iw=Math.max(w/fw,h/fh*r);css(i,{width:iw+'px',height:iw/r+'px',transform:`translate(${w/2-(fx+fw/2)*iw}px,${h/2-(fy+fh/2)*iw/r}px)`})};
@@ -28,7 +26,7 @@ return{size:measure,draw(p){
 
 /* ---------- DivePilot: one booking travels through the real app ---------- */
 SCENES.booking=stage=>{
-const say=texts.scenes.booking,pic=(name,alt='',more='')=>`<img src="${file(name)}.webp"${more} alt="${esc(alt)}">`;
+const say=texts.scenes.booking,pic=(name,alt='',more='')=>`<img data-src="${file(name)}.webp"${more} alt="${esc(alt)}">`;
 const WALL=[['dp-w-calendar','dp-bookings','dp-w-course','dp-w-equipment','dp-w-guest'],['dp-w-schedule',['dp-w-register','dp-w-waiver'],'dp-w-cash','dp-trip-detail-drag'],['dp-w-boat','dp-bill','dp-departure-board','dp-booking-detail']];
 stage.insertAdjacentHTML('beforeend',`<div id="wall" role="img" aria-label="${esc(say.wall)}">${WALL.map(c=>`<div>${c.map(t=>Array.isArray(t)?`<p>${t.map(x=>pic(x)).join('')}</p>`:pic(t)).join('')}</div>`).join('')}</div>
   <div id="win"><div id="cam">
@@ -38,8 +36,8 @@ stage.insertAdjacentHTML('beforeend',`<div id="wall" role="img" aria-label="${es
     <div class="s">${pic('dp-departure-board',say.board)}</div>
   </div></div>
   <div id="lift"><div id="cam2">
-    <div class="pop" id="pop1" style="left:280px;top:267px;width:1136px;height:56px;background:url(${file('dp-bookings.webp')}) -280px -267px/1440px"></div>
-    <div class="pop" id="pop2" style="left:294px;top:392px;width:722px;height:60px;background:url(${file('dp-booking-detail.webp')}) -294px -392px/1440px"></div>
+    <div class="pop" id="pop1" style="left:280px;top:267px;width:1136px;height:56px;background-position:-280px -267px;background-size:1440px" data-back="${file('dp-bookings.webp')}"></div>
+    <div class="pop" id="pop2" style="left:294px;top:392px;width:722px;height:60px;background-position:-294px -392px;background-size:1440px" data-back="${file('dp-booking-detail.webp')}"></div>
   </div></div>
   <div id="phone">${pic('dp-public-booking',say.phone)}</div>
   <div id="seat"><div>${pic('dp-seat-map-assignment',say.seats,' width="720"')}
@@ -91,9 +89,9 @@ const say=texts.scenes.typeset;
 stage.insertAdjacentHTML('beforeend',`  <div id="src" aria-hidden="true"></div>
   <div id="strip">
     <div class="sheet" id="cv"><div id="cols"></div><div id="pbox"></div></div>
-    <div class="sheet"><img src="${file('ts-letter-1.webp')}" alt="${esc(say.letter)}"></div>
-    <div class="sheet"><img src="${file('ts-report-1.webp')}" alt="${esc(say.report)}"></div>
-    <div class="sheet"><img src="${file('ts-poster-1.webp')}" alt="${esc(say.poster)}"></div>
+    <div class="sheet"><img data-src="${file('ts-letter-1.webp')}" alt="${esc(say.letter)}"></div>
+    <div class="sheet"><img data-src="${file('ts-report-1.webp')}" alt="${esc(say.report)}"></div>
+    <div class="sheet"><img data-src="${file('ts-poster-1.webp')}" alt="${esc(say.poster)}"></div>
   </div>`);
 let svg=null;const PW=595.2756,PH=841.8898,src=$('#src');
 $('#cv').setAttribute('role','img');$('#cv').setAttribute('aria-label',say.cv);
@@ -101,7 +99,7 @@ src.append(...SOURCE.map(t=>{const d=document.createElement('div');d.textContent
 const GC=30.715,GG=11.34;$('#cols').innerHTML=Array.from({length:12},(_,i)=>`<i style="left:${(68.03+i*(GC+GG))/PW*100}%;width:${GC/PW*100}%"></i>`).join('');const cols=[...$('#cols').children];
 let bits=[],rules=[];
 /* my CV as set by typst-swiss: a big file, so it comes on its own */
-loading.push(fetch(sheetFile(texts.lang)).then(f=>f.ok?f.text():Promise.reject()).then(f=>{$('#cv').insertAdjacentHTML('beforeend',f);svg=$('#cv svg');measure();redraw()}).catch(()=>{}));
+const load=()=>fetch(sheetFile(texts.lang)).then(f=>f.ok?f.text():Promise.reject()).then(f=>{$('#cv').insertAdjacentHTML('beforeend',f);svg=$('#cv svg');measure();wake()}).catch(()=>{});
 const measure=()=>{if(!svg)return;const r=svg.getBoundingClientRect(),k=PW/r.width;bits=[...svg.querySelectorAll('g[transform^="matrix(1 0 0 -1"]')].map(g=>{let f=g.parentNode;if(!f.dataset.f){f=document.createElementNS('http://www.w3.org/2000/svg','g');f.dataset.f=1;g.replaceWith(f);f.append(g)}f.removeAttribute('transform');const b=g.getBoundingClientRect();return{f,x:(b.left-r.left)*k,y:(b.top-r.top)*k}}).sort((a,b)=>a.y-b.y||a.x-b.x);rules=[...svg.querySelectorAll('path[stroke]')]};
 const sheets=$$('.sheet');
 function typeset(p){
@@ -120,7 +118,7 @@ return{
   css(src,{left:L.src[0]+'px',top:L.src[1]+'px',fontSize:Math.min(L.lh/1.42,ph?99:(L.page[0]-L.src[0]-16)/34.5)+'px',zIndex:ph?2:0});src.style.setProperty('--lh',L.lh+'px');src.style.lineHeight=L.lh+'px';
     sheets.forEach((s,i)=>s.style.top=i*(H*1.06)+'px');measure();
   },
-  draw:typeset}};
+  load,draw:typeset}};
 
 const ROWS=[['SBB MOBILE BERN','SBB','transport',25.95],['HEADSPACE INC SANTA MONICA','Headspace','subscriptions',12.9],['UHREN BUCHER AARAU','Uhren Bucher','shopping',240],['STARBUCKS COFFEE BHF AARAU','Starbucks','restaurants',10.6],['KITAG KINO AARAU','Kino','leisure',30],['TIBITS AARAU','Tibits','restaurants',32.05],['RESTAURANT KRONE LENZBURG','Restaurant Krone','restaurants',53.55],['KITAG KINO AARAU','Kino','leisure',49.8],['SBB MOBILE BERN','SBB','transport',15.8],['STARBUCKS COFFEE BHF AARAU','Starbucks','restaurants',11.4],['ZALANDO SE BERLIN','Zalando','shopping',53.95]];
 
@@ -129,7 +127,7 @@ SCENES.split=stage=>{
 const say=texts.scenes.split;
 stage.insertAdjacentHTML('beforeend',`  <div id="rows"></div>
   <div id="coin"><div class="a"><small>${esc(say.owe)}</small>CHF</div><div class="b"><small>&nbsp;</small>161</div></div>
-  <div id="month"><img src="${file('rp-month.webp')}" alt="${esc(say.month)}"></div>
+  <div id="month"><img data-src="${file('rp-month.webp')}" alt="${esc(say.month)}"></div>
   <div id="goal"><small>${esc(say.goal)}</small>${esc(say.cook)}</div>`);
 const cats=[...new Set(ROWS.map(r=>r[2]))].map(c=>({c,sum:ROWS.filter(r=>r[2]===c).reduce((a,r)=>a+Math.round(r[3]*100),0)/100})).sort((a,b)=>b.sum-a.sum),rowsEl=$('#rows');
 rowsEl.innerHTML=cats.map(c=>`<div class="grp"><span>${esc(say[c.c])}</span><span>CHF ${c.sum.toFixed(2)}</span></div>`).join('')+ROWS.map(r=>`<div class="row"><div class="n"><span class="raw">${r[0]}</span><span class="ok">${r[1]}</span></div><em>${esc(say[r[2]])}</em><b>${r[3].toFixed(2)}</b></div>`).join('');
@@ -161,20 +159,23 @@ const say=texts.scenes.week,DAYS=7,THU=3;
 /* the two pictures of the week, and where each day begins in them: columns on a wide screen, bands on a phone */
 const WIDE={src:'tw-week.webp',w:2040,h:1350,bar:115,cuts:[0,233,464,696,1344,1577,1808,2040]},BANDS={src:'tw-week-phone.webp',w:780,h:1688,cuts:[137,224,312,400,1224,1336,1448,1560]};
 stage.insertAdjacentHTML('beforeend',`<div id="days" role="img" aria-label="${esc(say.days)}">${'<i></i>'.repeat(DAYS+2)}</div>
-  <div id="plate"><div>${['portions','shopping','cooking'].map(n=>`<img src="${file(`tw-${n}.webp`)}" alt="${esc(say[n])}">`).join('')}</div></div>`);
+  <div id="plate"><div>${['portions','shopping','cooking'].map(n=>`<img data-src="${file(`tw-${n}.webp`)}" alt="${esc(say[n])}">`).join('')}</div></div>`);
 const parts=[...$('#days').children],days=parts.slice(0,DAYS),bar=parts[DAYS],foot=parts[DAYS+1],phone=$('#plate'),screens=$$('#plate img');
 /* the days that belong to each step; the shopping list is for today and the days after it */
 const SHOWN=[[0,6],[THU,THU],[THU,6],[THU,THU]],shown=(s,i)=>i>=SHOWN[s][0]&&i<=SHOWN[s][1];
 let at=[],dev=[0,0,0,0];
-const cut=(e,P,[x,y,w,h])=>css(e,{width:w+'px',height:h+'px',background:`url(${file(P.src)}) ${-x}px ${-y}px/${P.w}px ${P.h}px`});
+const cut=(e,P,[x,y,w,h])=>css(e,{width:w+'px',height:h+'px',backgroundPosition:`${-x}px ${-y}px`,backgroundSize:`${P.w}px ${P.h}px`});
 const put=(e,[x,y,k])=>e.style.transform=`translate(${x}px,${y}px) scale(${k})`;
+/* the picture for this window; the other one only after turning a tablet */
+let asked=false;const back=()=>{if(asked)$('#days').style.setProperty('--week',`url(${file((ph?BANDS:WIDE).src)})`)};
 return{
-  size(){const{x0,aw,top,ah}=L,P=ph?BANDS:WIDE;
+  load(){asked=true;back()},
+  size(){const{x0,aw,top,ah}=L,P=ph?BANDS:WIDE;back();
     const dh=ph?ah:Math.min(H*.8,aw*.98),dw=dh*780/1688;dev=[ph?(W-dw)/2:x0+aw-dw,ph?top:(H-dh)/2+10,dw,dh];box(phone,dev);phone.style.borderRadius=dw*.115+'px';
     if(ph){const k=dw/P.w;days.forEach((e,i)=>cut(e,P,[0,P.cuts[i],P.w,P.cuts[i+1]-P.cuts[i]]));cut(bar,P,[0,0,P.w,P.cuts[0]]);cut(foot,P,[0,P.cuts[DAYS],P.w,P.h-P.cuts[DAYS]]);
       at=[0,1,2,3].map(()=>days.map((_,i)=>[dev[0],dev[1]+P.cuts[i]*k,k]));at.bar=[dev[0],dev[1],k];at.foot=[dev[0],dev[1]+P.cuts[DAYS]*k,k];return}
     const k=Math.min(aw/P.w,ah/P.h),bx=x0+aw-P.w*k,by=(H-P.h*k)/2+10,rows=P.h-P.bar,gap=clamp(aw*.035,16,40),free=aw-dw-gap;
-    days.forEach((e,i)=>cut(e,P,[P.cuts[i],P.bar,P.cuts[i+1]-P.cuts[i],rows]));cut(bar,P,[0,0,P.w,P.bar]);css(foot,{width:0,background:'none'});at.bar=[bx,by,k];at.foot=[0,0,1];
+    days.forEach((e,i)=>cut(e,P,[P.cuts[i],P.bar,P.cuts[i+1]-P.cuts[i],rows]));cut(bar,P,[0,0,P.w,P.bar]);css(foot,{width:0});at.bar=[bx,by,k];at.foot=[0,0,1];
     at=Object.assign(SHOWN.map(([a,b],s)=>days.map((_,i)=>{if(!s)return[bx+P.cuts[i]*k,by+P.bar*k,k];
       const wide=P.cuts[b+1]-P.cuts[a],q=Math.min(free/wide,dh*.94/rows);return[dev[0]-gap-(P.cuts[b+1]-P.cuts[i])*q,(H-rows*q)/2+10,q]})),{bar:at.bar,foot:at.foot});
   },

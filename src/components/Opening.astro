@@ -1,8 +1,8 @@
 ---
 import type { Lang } from '../paths';
-import { cvFile } from '../paths';
+import { cvFile, file } from '../paths';
 import { TEXTS, projectTexts } from '../i18n';
-import { PROJECTS } from '../data/projects';
+import { PORTRAITS, PROJECTS } from '../data/projects';
 import { COLORS } from '../data/colors';
 
 interface Props { lang: Lang }
@@ -18,5 +18,6 @@ const t = TEXTS[lang], texts = projectTexts(t), n = PROJECTS.length;
       <li style={`--c:${COLORS[p.color].g};--c0:${COLORS[p.color].t}`}><a href={`#${p.id}`}><strong>{p.name}</strong><small>{texts[p.id].line}</small></a></li>
     ))}</ul>
   </div>
-  <div id="frame0"></div>
+  {/* the scripts draw the portrait themselves, this one is for a page without them */}
+  <div id="frame0"><noscript><img src={file(PORTRAITS[0].src)} width="1920" height="1080" alt={t.opening.portrait}></noscript></div>
 </div></section>

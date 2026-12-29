@@ -16,11 +16,12 @@ pnpm test     # builds, then tests all languages on desktop and phone size
 | `src/data/projects.ts` | Projects and portraits: colours, pictures, order. The steps for adding a project are at the top of the file. |
 | `src/data/profile.ts` | CV and world trip: dates, names and places |
 | `src/pages/`, `src/components/` | The page and its parts. English is at `/`, German at `/de/`, Spanish at `/es/`. |
+| `src/data/about.ts`, `src/pages/robots.txt.ts`, `sitemap.xml.ts` | What search engines read. Made from the data and texts above. |
 | `src/scripts/` | Scroll scenes, map, CV page and language switch |
 | `src/cv/` | Puts the CV together for typst: the PDFs and the shortened sheet in the typst-swiss chapter |
 | `cv/` | The two typst templates and their font |
 | `drafts/` | Earlier designs. Not part of the page and not in Git. |
-| `public/` | Pictures, icons, the map outlines and the licences of fonts and map |
+| `public/` | Pictures, icons, the preview picture for shared links per language, the map outlines and the licences of fonts and map |
 
 ## CV
 

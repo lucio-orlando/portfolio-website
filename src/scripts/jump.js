@@ -1,4 +1,4 @@
-import {$,clamp,still,redraw} from './lib.js';
+import {$,clamp,still,redraw,wake} from './lib.js';
 
 /* Links inside the page. The part on the screen slides away and the chosen one slides in right behind it, as if they were neighbours:
    the chapters in between are skipped, so their animations do not run past. The browser moves two pictures of the page (view transitions);
@@ -18,7 +18,7 @@ export const jumps=draw=>{
     /* the photo travels by itself, except from or to the opening, where it is as large as the window */
     root.classList.toggle('carry',scrollY>end&&y>end);
     const move=document.startViewTransition(()=>land(y));move.ready.catch(()=>{});
-    move.finished.catch(()=>{}).finally(()=>{if(mine===turn){delete root.dataset.slide;root.classList.remove('carry')}})};
+    move.finished.catch(()=>{}).finally(()=>{if(mine===turn){delete root.dataset.slide;root.classList.remove('carry');wake()}})};
   document.addEventListener('click',ev=>{const a=ev.target.closest?.('a[href^="#"]');
     if(!a||ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
     const hash=a.getAttribute('href');if(topOf(hash)===null)return;ev.preventDefault();

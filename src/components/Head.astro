@@ -2,31 +2,44 @@
 import type { Lang } from '../paths';
 import { file, home } from '../paths';
 import { LANGS, TEXTS } from '../i18n';
+import { PORTRAITS } from '../data/projects';
+import { aboutData } from '../data/about';
 import font from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = TEXTS[lang].page;
 const full = (path: string) => new URL(path, Astro.site).href;
+const REGION = { en: 'en_GB', de: 'de_CH', es: 'es_419' };
 ---
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t.title}</title>
 <meta name="description" content={t.description}>
+<meta name="author" content="Lucio Orlando">
+<meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#a9dfe6">
 <link rel="canonical" href={full(home(lang))}>
 {LANGS.map((l) => <link rel="alternate" hreflang={l.code} href={full(home(l.code))}>)}
 <link rel="alternate" hreflang="x-default" href={full(home('en'))}>
 <meta property="og:type" content="website">
 <meta property="og:url" content={full(home(lang))}>
-<meta property="og:locale" content={{ en: 'en_GB', de: 'de_CH', es: 'es_419' }[lang]}>
+<meta property="og:locale" content={REGION[lang]}>
+{LANGS.filter((l) => l.code !== lang).map((l) => <meta property="og:locale:alternate" content={REGION[l.code]}>)}
+<meta property="og:site_name" content="Lucio Orlando">
 <meta property="og:title" content={t.title}>
 <meta property="og:description" content={t.shared}>
-<meta property="og:image" content={full(file('preview.png'))}>
+<meta property="og:image" content={full(file(`preview-${lang}.png`))}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={`Lucio Orlando. ${TEXTS[lang].opening.role}`}>
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href={file('favicon.ico')} sizes="32x32">
 <link rel="icon" href={file('icon.svg')} type="image/svg+xml">
 <link rel="apple-touch-icon" href={file('icon.png')}>
 <link rel="preload" href={font} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={file(PORTRAITS[0].src)} as="image" type="image/webp" fetchpriority="high">
+<script is:inline type="application/ld+json" set:html={JSON.stringify(aboutData(lang, Astro.site!)).replaceAll('<', '\\u003c')} />
 
 {lang === 'en' && (
   /* first visit at the start address: ?lang=de, then the last choice, then the language of the browser. Not after the back button or a reload, and not when coming from another language of this page: then English was chosen. */
@@ -43,8 +56,9 @@ const full = (path: string) => new URL(path, Astro.site).href;
   </script>
 )}
 <script is:inline>
-  /* nothing is shown until the first frame is drawn. After a language switch the curtain is there from the start. */
-  document.documentElement.classList.add('wait');
-  setTimeout(() => document.documentElement.classList.remove('wait', 'arrive'), 5000);
+  /* nothing is shown until the first frame is drawn. After a language switch the curtain is there from the start.
+     Without "js" the page is a plain one with all texts (end of global.css): also when the scripts do not arrive. */
+  document.documentElement.classList.add('js', 'wait');
+  setTimeout(() => { const c = document.documentElement.classList; if (c.contains('wait')) c.remove('js', 'wait', 'arrive'); else c.remove('arrive'); }, 5000);
   try { if (JSON.parse(sessionStorage.getItem('turn') || 'null')?.curtain) document.documentElement.classList.add('arrive'); } catch {}
 </script>

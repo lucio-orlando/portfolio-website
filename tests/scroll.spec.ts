@@ -9,7 +9,7 @@ test('every step of every chapter comes up while scrolling', async ({ page }) =>
       const c = document.getElementById(id as string)!;
       window.scrollTo({ top: c.offsetTop + ((i as number) + .15) / ((n as number) - .5) * (c.offsetHeight - innerHeight), behavior: 'instant' });
     }, [id, i, steps] as const);
-    await expect(page.locator(`#${id} .steps > div`).nth(i), `${id}, step ${i + 1}`).toBeVisible();
+    await expect(page.locator(`#${id} .steps > div`).nth(i), `${id}, step ${i + 1}`).toHaveCSS('opacity', '1');
   }
 });
 

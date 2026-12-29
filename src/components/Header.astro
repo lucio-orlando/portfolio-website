@@ -11,6 +11,7 @@ const t = TEXTS[lang].menu;
 const many = PROJECTS.length > 4;
 ---
 <header>
+  <a class="skip" href="#content">{t.skip}</a>
   <a class="me" href="#top" aria-label="Lucio Orlando">Lucio<span>&nbsp;Orlando</span></a>
   <nav aria-label={t.projects}>
     {many ? <a href="#projects">{t.projects}</a> : PROJECTS.map((p) => <a class="p" href={`#${p.id}`}>{p.name}</a>)}

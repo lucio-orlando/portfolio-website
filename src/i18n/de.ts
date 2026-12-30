@@ -51,7 +51,7 @@ export const de: Texts = {
     rappen: {
       line: 'Zehn Minuten im Monat für das Geld zu zweit',
       about: 'Läuft auf dem eigenen Computer, ohne Verbindung zur Bank. TypeScript, React, NestJS, PostgreSQL.',
-      links: [['Rappenspalter auf GitHub', 'https://github.com/lucio-orlando/rappenspalter']],
+      links: [['Dokumentation', 'https://lucio-orlando.github.io/rappenspalter/'], ['GitHub', 'https://github.com/lucio-orlando/rappenspalter']],
       steps: [
         ['Was die Bank schickt', 'Eine Kartenabrechnung, die niemand lesen will. Der gezeigte Haushalt ist erfunden.'],
         ['Nach Kategorien sortiert', 'Die App räumt jede Zeile auf und kennt die meisten Läden schon. Beim Rest fragt sie einmal pro Laden.'],
@@ -62,7 +62,7 @@ export const de: Texts = {
     tellerwoche: {
       line: 'Plant das Essen einer Woche für einen Haushalt',
       about: 'Läuft in Docker auf einem Server zu Hause. TypeScript, Next.js, React, PostgreSQL.',
-      links: [['Tellerwoche auf GitHub', 'https://github.com/lucio-orlando/tellerwoche']],
+      links: [['Dokumentation', 'https://lucio-orlando.github.io/tellerwoche/'], ['GitHub', 'https://github.com/lucio-orlando/tellerwoche']],
       steps: [
         ['Jeder Tag hat seine Farbe', 'Was es gibt und wer mitisst, auf einen Blick. Die App spricht fünf Sprachen, der gezeigte Haushalt ist erfunden.'],
         ['Ein Gericht, für alle die passende Portion', 'Wer ein Kalorienziel hat, bekommt so viel, wie dazu passt. Die Nährwerte stammen aus der Schweizer Datenbank.'],
